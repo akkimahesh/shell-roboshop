@@ -7,4 +7,5 @@ aws ec2 run-instances \
  --image-id $AMI_ID \
  --count 1 \
  --instance-type t3.micro \
- --security-group-ids $SG_ID
+ --security-group-ids $SG_ID \
+ --Name roboshop 
