@@ -1,0 +1,19 @@
+
+{
+    "Comment": "Update A record IP address",
+    "Changes": [
+        {
+            "Action": "UPSERT",
+            "ResourceRecordSet": {
+                "Name": "${RECORD_NAME}",
+                "Type": "A",
+                "TTL": 60,
+                "ResourceRecords": [
+                    {
+                        "Value": "${IP}"
+                    }
+                ]
+            }
+        }
+    ]
+}
