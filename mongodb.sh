@@ -26,7 +26,7 @@ VALIDATE(){
     else
         echo -e "$2...$GREEN Success $NC" | tee -a "$LOGS_FILE"
     fi
-}
+ }
 done
 
 cp mongo.repo /etc/yum.repos.d/mongo.repo
