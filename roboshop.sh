@@ -47,7 +47,25 @@ do
 
         aws route53 change-resource-record-sets \
             --hosted-zone-id "$ZONAL_ID" \
-            --change-batch file://record.json
+            --change-batch {
+                    "Comment": "Update A record IP address",
+                    "Changes": [
+                        {
+                            "Action": "UPSERT",
+                            "ResourceRecordSet": {
+                                "Name": "$RECORD_NAME",
+                                "Type": "A",
+                                "TTL": 60,
+                                "ResourceRecords": [
+                                    {
+                                        "Value": "$IP"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+
 
     echo "Record updated for $instance"
 
