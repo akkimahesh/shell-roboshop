@@ -39,7 +39,7 @@ dnf install nodejs -y
 VALIDATE $? "Installing Nodejs"
 
 id roboshop &>>$LOGS_FILE
-if [ $? -ne 0]; then
+if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$LOGS_FILE
     VALIDATE $? "Create User"
 else
