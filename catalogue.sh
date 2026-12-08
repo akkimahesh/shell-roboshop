@@ -49,13 +49,12 @@ fi
 mkdir -p /app
 VALIDATE $? "Create app directory"
 
-curl -o /tmp/catalogue.zip https://roboshop-builds.s3.amazonaws.com/catalogue.zip
-VALIDATE $? "Downloading Code"
+curl -o /tmp/catalogue-v3.zip https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
 
 cd /app
 VALIDATE $? "Moving to app directory"
 
-unzip /tmp/catalogue.zip &>>$LOGS_FILE
+unzip /tmp/catalogue-v3.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
 npm install &>>$LOGS_FILE
