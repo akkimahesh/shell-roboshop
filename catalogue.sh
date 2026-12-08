@@ -8,7 +8,7 @@ USER=$(id -u)
 LOGS_FOLDER="/tmp/shellscript"
 LOGS_FILE="$LOGS_FOLDER/$0.log"
 SCRIPT_DIR="$PWD"
-MONGODB_HOST="fiewin.fun"
+MONGODB_HOST="mongodb.fiewin.fun"
 
 mkdir -p $LOGS_FOLDER
 
