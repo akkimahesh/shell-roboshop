@@ -29,13 +29,13 @@ VALIDATE(){
         echo -e "$2...$GREEN Success $NC" | tee -a "$LOGS_FILE"
     fi
 }
-dnf module disable nodejs -y 
+dnf module disable nodejs -y &>>$LOGS_FILE
 VALIDATE $? "Disabling current nodejs version"
 
-dnf module enable nodejs:18 -y
+dnf module enable nodejs:18 -y &>>$LOGS_FILE
 VALIDATE $? "Enabling 18 nodejs version"
 
-dnf install nodejs -y
+dnf install nodejs -y &>>$LOGS_FILE
 VALIDATE $? "Installing Nodejs"
 
 id roboshop &>>$LOGS_FILE
