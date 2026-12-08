@@ -54,6 +54,9 @@ curl -o /tmp/catalogue-v3.zip https://roboshop-artifacts.s3.amazonaws.com/catalo
 cd /app
 VALIDATE $? "Moving to app directory"
 
+sudo rm -rf *
+VALIDATE $? "Clean the app directory"
+
 unzip /tmp/catalogue-v3.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
