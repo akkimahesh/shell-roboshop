@@ -50,6 +50,7 @@ mkdir -p /app
 VALIDATE $? "Create app directory"
 
 curl -o /tmp/catalogue-v3.zip https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
+VALIDATE $? "Download catalogue code"
 
 cd /app
 VALIDATE $? "Moving to app directory"
