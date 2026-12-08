@@ -8,7 +8,7 @@ USER=$(id -u)
 LOGS_FOLDER="/tmp/shellscript"
 LOGS_FILE="$LOGS_FOLDER/$0.log"
 SCRIPT_DIR="$PWD"
-MONGODB_HOST=fiewin.fun
+MONGODB_HOST="fiewin.fun"
 
 mkdir -p $LOGS_FOLDER
 
@@ -38,9 +38,9 @@ VALIDATE $? "Enabling 18 nodejs version"
 dnf install nodejs -y
 VALIDATE $? "Installing Nodejs"
 
-id roboshop
+id roboshop &>>$LOGS_FILE
 if [ $? -ne 0]; then
-    useradd roboshop
+    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>$LOGS_FILE
     VALIDATE $? "Create User"
 else
     echo "user exist"
