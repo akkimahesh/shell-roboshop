@@ -46,3 +46,5 @@ VALIDATE $? "Setup username and password"
 
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
 VALIDATE $? "Setup permissions"
+
+# *:5672 means RabbitMQ is listening on port 5672 across all network interfaces (both IPv4 and IPv6) on your server.
