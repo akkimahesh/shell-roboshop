@@ -79,10 +79,16 @@ VALIDATE $? "Install mysql-client"
 echo "Enter Password:: "
 read -s PASSWORD
 
-mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/schema.sql &>>$LOGS_FILE
-mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/app-user.sql &>>$LOGS_FILE
-mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/master-data.sql &>>$LOGS_FILE
-VALIDATE $? "Load Data"
+mysql -h $MYSQL_HOST -uroot -p$PASSWORD -e 'use cities'
+
+if [ $? -ne 0 ]; then
+    mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/schema.sql &>>$LOGS_FILE
+    mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/app-user.sql &>>$LOGS_FILE
+    mysql -h $MYSQL_HOST -uroot -p$PASSWORD < /app/db/master-data.sql &>>$LOGS_FILE
+    VALIDATE $? "Load Data"
+else
+    echo -e "data is already loaded ... $Y SKIPPING $N"
+fi
 
 systemctl restart shipping
 VALIDATE $? "Restart Shipping"
