@@ -29,8 +29,8 @@ VALIDATE(){
     fi
 }
 
-dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
-VALIDATE $? "Installing Pyhton"
+dnf install golang -y -y &>>$LOGS_FILE
+VALIDATE $? "Installing Golang"
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
@@ -43,7 +43,7 @@ fi
 mkdir -p /app
 VALIDATE $? "Create app directory"
 
-curl -L -o /tmp/payment.zip https://roboshop-artifacts.s3.amazonaws.com/payment-v3.zip 
+curl -L -o /tmp/dispatch.zip https://roboshop-artifacts.s3.amazonaws.com/dispatch-v3.zip 
 VALIDATE $? "Download user code"
 
 cd /app
@@ -52,20 +52,20 @@ VALIDATE $? "Moving to app directory"
 sudo rm -rf *
 VALIDATE $? "Clean the app directory"
 
-unzip /tmp/payment-v3.zip &>>$LOGS_FILE
+unzip /tmp/dispatch.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
 pip3 install -r requirements.txt &>>$LOGS_FILE
 VALIDATE $? "Installing dependancies"
 
-cp $SCRIPT_DIR/payment.service /etc/systemd/system/payment.service
+cp $SCRIPT_DIR/dispatch.service /etc/systemd/system/dispatch.service
 VALIDATE $? "copying service file"
 
 systemctl daemon-reload
 VALIDATE $? "daemon-reload"
 
-systemctl enable payment
-VALIDATE $? "Enable payment"
+systemctl enable dispatch 
+VALIDATE $? "Enable dispatch"
 
-systemctl start payment 
-VALIDATE $? "Start payment"
+systemctl start dispatch 
+VALIDATE $? "Start dispatch"
