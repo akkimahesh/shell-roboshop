@@ -37,7 +37,8 @@ dnf install redis -y &>>$LOGS_FILE
 VALIDATE $? "Installing"
 
 sed -i 's/127.0.0.1/0.0.0.0/g' /etc/redis/redis.conf
-sed -i 's/yes/no/g' /etc/redis/redis.conf
+# sed -i '/TEXT_TO_BE_REPLACED/c\This line is removed by the admin.' /tmp/foo
+sudo sed -i '/protected-mode/c\protected-mode no' /etc/redis/redis.conf #line replace 
 VALIDATE $? "file editing"
 
 systemctl enable redis
