@@ -57,7 +57,7 @@ VALIDATE $? "Moving to app directory"
 sudo rm -rf *
 VALIDATE $? "Clean the app directory"
 
-unzip /tmp/user-v3.zip &>>$LOGS_FILE
+unzip /tmp/user.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
 npm install &>>$LOGS_FILE
@@ -69,8 +69,8 @@ VALIDATE $? "copying service file"
 systemctl daemon-reload
 VALIDATE $? "daemon-reload"
 
-systemctl enable catalogue
-VALIDATE $? "Enable catalogue"
+systemctl enable user
+VALIDATE $? "Enable user"
 
-systemctl start catalogue
-VALIDATE $? "Start catalogue"
+systemctl start user
+VALIDATE $? "Start user"

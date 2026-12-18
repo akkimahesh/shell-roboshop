@@ -69,8 +69,8 @@ VALIDATE $? "copying service file"
 systemctl daemon-reload
 VALIDATE $? "daemon-reload"
 
-systemctl enable catalogue
+systemctl enable cart
 VALIDATE $? "Enable cart"
 
-systemctl start catalogue
+systemctl start cart
 VALIDATE $? "Start cart"

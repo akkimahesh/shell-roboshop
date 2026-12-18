@@ -12,9 +12,19 @@ fi
 
 for instance in "$@"
 do
+    case "$instance" in
+        catalogue|cart|user|rabbitmq)
+            INSTANCE_TYPE="t2.small"
+            ;;
+        *)
+            INSTANCE_TYPE="t3.micro"
+            ;;
+    esac
+
+    echo "Creating $instance ($INSTANCE_TYPE)..."
     INSTANCE_ID=$(aws ec2 run-instances \
         --image-id "$AMI_ID" \
-        --instance-type t3.micro \
+        --instance-type $INSTANCE_TYPE \
         --security-group-ids "$SG_ID" \
         --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$instance}]" \
         --query 'Instances[0].InstanceId' \

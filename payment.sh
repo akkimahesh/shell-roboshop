@@ -30,7 +30,7 @@ VALIDATE(){
 }
 
 dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
-VALIDATE $? "Installing Pyhton"
+VALIDATE $? "Installing Python"
 
 id roboshop &>>$LOGS_FILE
 if [ $? -ne 0 ]; then
@@ -55,9 +55,7 @@ VALIDATE $? "Clean the app directory"
 unzip /tmp/payment.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
-go mod init dispatch &>>$LOGS_FILE
-go get &>>$LOGS_FILE
-go build &>>$LOGS_FILE
+pip3 install -r requirements.txt &>>$LOGS_FILE
 VALIDATE $? "Installing dependancies"
 
 cp $SCRIPT_DIR/payment.service /etc/systemd/system/payment.service

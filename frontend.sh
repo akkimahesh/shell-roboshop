@@ -57,6 +57,8 @@ VALIDATE $? "Clean the app directory"
 unzip /tmp/frontend.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
+rm -rf /etc/nginx/nginx.conf
+
 cp $SCRIPT_DIR/nginx.conf /etc/nginx/nginx.conf
 VALIDATE $? "copying nginx conf"
 

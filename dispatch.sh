@@ -55,7 +55,9 @@ VALIDATE $? "Clean the app directory"
 unzip /tmp/dispatch.zip &>>$LOGS_FILE
 VALIDATE $? "Unzip code"
 
-pip3 install -r requirements.txt &>>$LOGS_FILE
+go mod init dispatch &>>$LOGS_FILE
+go get &>>$LOGS_FILE
+go build &>>$LOGS_FILE
 VALIDATE $? "Installing dependancies"
 
 cp $SCRIPT_DIR/dispatch.service /etc/systemd/system/dispatch.service
